@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Sul RP - Código Penal & Infrações</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;       
+            --card-bg: #111827;        
+            --text-main: #f3f4f6;      
+            --text-muted: #9ca3af;     
+            --accent-color: #1d4ed8;   
+            --accent-glow: #60a5fa;    
+            --border-color: #1f2937;   
+            --input-bg: #1f2937;       
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #1e293b;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        header .badge {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-glow);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        header h1 {
+            font-size: 28px;
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        header h1 span {
+            color: var(--accent-glow);
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .search-container {
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--input-bg);
+            color: #ffffff;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box::placeholder {
+            color: #6b7280;
+        }
+
+        .search-box:focus {
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 35px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: #1f2937;
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-glow);
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+        }
+
+        .section-group {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 18px;
+            background-color: var(--accent-glow);
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: #111827;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #1f2937;
+            color: #ffffff;
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 14px 16px;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        th.num-col, td.num-col {
+            text-align: right;
+            width: 140px;
+        }
+
+        td {
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: #e5e7eb;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #1e293b;
+            color: #ffffff;
+        }
+
+        .art-name {
+            font-weight: 700;
+            color: var(--accent-glow);
+        }
+
+        .badge-prison {
+            color: #fca5a5;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 12px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Painel de Segurança & Diretrizes Oficiais</span>
+        <h1>Código Penal Regulamentar <span>- Zona Sul RP</span></h1>
+        <p>Base legal interna e regras de trânsito vigentes na jurisdição Zona Sul.</p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-box" placeholder="Filtrar por artigo, descrição ou sanção penal...">
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterCategory('all')">Ver Todas</button>
+        <button class="tab-btn" onclick="filterCategory('transito')">Trânsito</button>
+        <button class="tab-btn" onclick="filterCategory('pessoa')">Contra a Pessoa</button>
+        <button class="tab-btn" onclick="filterCategory('patrimonio')">Patrimônio</button>
+        <button class="tab-btn" onclick="filterCategory('ordem-publica')">Ordem Pública</button>
+        <button class="tab-btn" onclick="filterCategory('armas-drogas')">Armas & Drogas</button>
+        <button class="tab-btn" onclick="filterCategory('militares')">Crimes Militares</button>
+        <button class="tab-btn" onclick="filterCategory('faccao')">Restrito Organizações</button>
+        <button class="tab-btn" onclick="filterCategory('pcc')">Restrito Alianças</button>
+    </div>
+
+    <div class="section-group" data-category="transito">
+        <h2 class="section-title">Infrações de Regulamento Rodoviário</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. 165</span> - Condução sob efeito alcoólico ou substâncias alteradoras</td><td class="num-col">R$ 3.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 165-A</span> - Recusa à averiguação ou teste de bafômetro</td><td class="num-col">R$ 3.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 40, I</span> - Ausência de iluminação regulamentar (período noturno/túneis)</td><td class="num-col">R$ 2.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 162</span> - Pane seca em via pública (negligência de combustível)</td><td class="num-col">R$ 1.400,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 162, I</span> - Operar veículo sem Habilitação / Autorização</td><td class="num-col">R$ 2.500,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 167</span> - Negligenciar uso do cinto de proteção (condutor/carona)</td><td class="num-col">R$ 2.300,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 168</span> - Condução de menor sem assento de segurança adequado</td><td class="num-col">R$ 4.600,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 170</span> - Direção agressiva gerando risco a pedestres e terceiros</td><td class="num-col">R$ 5.350,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 171</span> - Arremessar intencionalmente água ou detritos em transeuntes</td><td class="num-col">R$ 1.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 173</span> - Prática ou participação em corrida clandestina (racha)</td><td class="num-col">R$ 5.150,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 175</span> - Manobras perigosas em via aberta (arranque brusco/cavalo de pau)</td><td class="num-col">R$ 6.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 176</span> - Deslocamento em contramão de direção</td><td class="num-col">R$ 1.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 181</span> - Estacionamento em perímetro proibido pela sinalização</td><td class="num-col">R$ 1.850,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 181, II</span> - Imobilização incorreta afastada da guia (50cm a 1m)</td><td class="num-col">R$ 2.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 181, VIII</span> - Obstrução de passeio público, ciclovias ou faixas de pedestre</td><td class="num-col">R$ 2.300,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 181, IX</span> - Estacionar bloqueando acessos privativos / garagens</td><td class="num-col">R$ 2.250,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 181, XX</span> - Uso indevido de vagas destinadas a PcD ou Idosos</td><td class="num-col">R$ 5.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 181-B</span> - Abandono prolongado de veículo em via urbana</td><td class="num-col">R$ 2.150,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 182, V</span> - Parada indevida sobre a pista em rodovias ou vias rápidas</td><td class="num-col">R$ 2.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 182, X</span> - Interrupção de fluxo em locais sinalizados como proibidos</td><td class="num-col">R$ 1.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 184</span> - Invasão de canaletas ou vias exclusivas de transporte público</td><td class="num-col">R$ 3.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 185, I</span> - Deixar de conservar o automóvel na faixa adequada</td><td class="num-col">R$ 2.250,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 186, II</span> - Trafegar na contramão em vias regulamentadas de sentido único</td><td class="num-col">R$ 4.650,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 192</span> - Negligenciar distância defensiva mínima lateral ou frontal</td><td class="num-col">R$ 2.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 193</span> - Cruzar ou transitar sobre canteiros centrais, gramados e calçadas</td><td class="num-col">R$ 5.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 194</span> - Marcha ré executada de forma prolongada ou perigosa</td><td class="num-col">R$ 2.400,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 196</span> - Omitir sinalização em conversões ou trocas de pista (seta)</td><td class="num-col">R$ 2.750,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 197</span> - Deixar de se posicionar com antecedência para conversão</td><td class="num-col">R$ 2.250,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 199</span> - Efetuar ultrapassagem inadequada pela direita</td><td class="num-col">R$ 3.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 201</span> - Desrespeitar margem segura de 1,50m ao passar por ciclistas</td><td class="num-col">R$ 2.350,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 203, V</span> - Realizar ultrapassagem sobre marcação de linha contínua</td><td class="num-col">R$ 5.600,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 208</span> - Desobediência ao sinal luminoso vermelho ou parada obrigatória</td><td class="num-col">R$ 2.000,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 210</span> - Furar pontos de bloqueio operacional ou blitze policiais</td><td class="num-col">R$ 2.650,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 214, I</span> - Recusar preferência de passagem ao pedestre sobre a faixa</td><td class="num-col">R$ 4.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 215, I</span> - Negar preferência em intersecções não sinalizadas (regra da direita)</td><td class="num-col">R$ 2.250,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 218, I</span> - Excesso de velocidade verificado (limite superior até 20%)</td><td class="num-col">R$ 1.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 218, II</span> - Excesso de velocidade verificado (limite entre 20% e 50%)</td><td class="num-col">R$ 3.300,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 218, III</span> - Excesso de velocidade grave verificado (superior a 50%)</td><td class="num-col">R$ 5.150,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 218-B</span> - Obstruir ou negar passagem a comboios de emergência ativos</td><td class="num-col">R$ 3.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 220</span> - Velocidade incompatível frente a escolas, hospitais ou embarques</td><td class="num-col">R$ 4.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 221</span> - Utilização de identificações veiculares adulteradas ou fora de norma</td><td class="num-col">R$ 2.400,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 225, I</span> - Omitir sinalização obrigatória de perigo em imobilizações (triângulo)</td><td class="num-col">R$ 2.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 227, I</span> - Uso injustificado ou insistente de buzina</td><td class="num-col">R$ 1.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 227, V</span> - Poluição sonora por buzina no intervalo das 22h às 06h</td><td class="num-col">R$ 1.850,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 230, V</span> - Operar veículo desprovido de registro ou licenciamento regular</td><td class="num-col">R$ 2.900,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 230, IX</span> - Circular com componentes obrigatórios avariados ou ausentes</td><td class="num-col">R$ 3.300,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 230, XVI</span> - Películas reflexivas ou insulfilm em desacordo com as regras</td><td class="num-col">R$ 2.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 230, XVIII</span> - Conduzir veículo com condições estruturais precárias</td><td class="num-col">R$ 3.350,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 230, XXII</span> - Falha nos sistemas internos de sinalização ou iluminação</td><td class="num-col">R$ 2.550,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 231, IV</span> - Movimentar carga com dimensões que excedam os limites</td><td class="num-col">R$ 3.100,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 231, VI</span> - Efetuar derramamento de óleos, fluidos ou detritos na via pública</td><td class="num-col">R$ 5.600,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 231, VII</span> - Movimentação com excesso de peso sobre eixos</td><td class="num-col">R$ 2.700,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 232</span> - Deixar de portar os documentos obrigatórios exigidos por lei</td><td class="num-col">R$ 2.500,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 233</span> - Exceder prazo legal de 30 dias para transferência de propriedade</td><td class="num-col">R$ 2.250,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 241</span> - Omitir atualização cadastral de dados do condutor ou veículo</td><td class="num-col">R$ 1.750,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 244</span> - Pilotagem de motocicletas sem capacete ou empinando o veículo</td><td class="num-col">R$ 3.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 251, I</span> - Manter farol alto ativo em locais dotados de rede pública</td><td class="num-col">R$ 2.350,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 252, IV</span> - Utilizar calçado inapropriado que comprometa os pedais (chinelos)</td><td class="num-col">R$ 1.750,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 252, VI</span> - Manuseio de celular ou uso de fones auriculares ao volante</td><td class="num-col">R$ 2.250,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 253</span> - Acionamento indevido e estendido de dispositivos de alerta</td><td class="num-col">R$ 1.950,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 255</span> - Utilizar bicicletas em calçadas ou de forma hostil</td><td class="num-col">R$ 2.150,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 304</span> - Omissão de suporte inicial em incidentes de trânsito</td><td class="num-col">R$ 4.950,00</td><td class="num-col">-</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="pessoa">
+        <h2 class="section-title">Crimes Contra a Integridade Pessoal</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. 121</span> - Homicídio Simples</td><td class="num-col">R$ 2.600,00</td><td class="num-col badge-prison">42 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 121 §2º</span> - Homicídio com qualificadoras</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">58 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 121 c/c 14</span> - Atentado / Tentativa de homicídio</td><td class="num-col">R$ 3.700,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 121-A</span> - Atentar contra a vida de funcionário no exercício do cargo</td><td class="num-col">R$ 9.150,00</td><td class="num-col badge-prison">62 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 121-B</span> - Homicídio na modalidade culposa</td><td class="num-col">R$ 4.400,00</td><td class="num-col badge-prison">28 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 129</span> - Ofensa à integridade física / Lesão Corporal</td><td class="num-col">R$ 4.700,00</td><td class="num-col badge-prison">6 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 138</span> - Atribuição falsa de crime / Calúnia</td><td class="num-col">R$ 3.400,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 139</span> - Danos à reputação alheia / Difamação</td><td class="num-col">R$ 4.400,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 140</span> - Ofensa à dignidade pessoal / Injúria</td><td class="num-col">R$ 9.100,00</td><td class="num-col badge-prison">9 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 147</span> - Manifestação de intuito de causar mal / Ameaça</td><td class="num-col">R$ 4.900,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 216-A</span> - Constrangimento com intuito sexual / Assédio</td><td class="num-col">R$ 12.150,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 233</span> - Prática de ato libidinoso ou obsceno em público</td><td class="num-col">R$ 4.500,00</td><td class="num-col badge-prison">5 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 148</span> - Restrição de liberdade / Sequestro e cárcere</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">42 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 150</span> - Entrada ou permanência forçada / Invasão de domicílio</td><td class="num-col">R$ 7.900,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 3-E</span> - Atos violentos visando destruição de grupos / Genocídio</td><td class="num-col">R$ 9.150,00</td><td class="num-col badge-prison">62 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 129 III</span> - Agressões corporais resultantes em óbito</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 287</span> - Fazer apologia pública de fato criminoso ou autor</td><td class="num-col">R$ 6.600,00</td><td class="num-col badge-prison">28 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 135</span> - Deixar de prestar assistência em emergências / Omissão</td><td class="num-col">R$ 14.850,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="patrimonio">
+        <h2 class="section-title">Crimes Contra os Bens e Patrimônio</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. 155 I</span> - Subtração de bem alheio com fraude ou qualificadora / Furto</td><td class="num-col">R$ 9.600,00</td><td class="num-col badge-prison">42 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 155</span> - Subtração oculta sem emprego de violência / Furto Simples</td><td class="num-col">R$ 6.600,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 157</span> - Subtração mediante grave ameaça ou violência / Roubo</td><td class="num-col">R$ 13.600,00</td><td class="num-col badge-prison">52 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 157-B</span> - Subtração violenta seguida de morte / Latrocínio</td><td class="num-col">R$ 17.650,00</td><td class="num-col badge-prison">62 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 157 II</span> - Roubo agravado com concurso de agentes ou restrição</td><td class="num-col">R$ 13.850,00</td><td class="num-col badge-prison">38 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 171</span> - Obtenção de vantagem ilícita induzindo a erro / Estelionato</td><td class="num-col">R$ 9.900,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 126</span> - Prática de desmanche ilegal ou clonagem de peças</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 180</span> - Adquirir, ocultar ou conduzir produto de crime / Receptação</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 163</span> - Destruir ou inutilizar propriedade alheia / Dano Privado</td><td class="num-col">R$ 2.500,00</td><td class="num-col badge-prison">9 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 163, III</span> - Deterioração ou vandalismo contra bens da União / Dano Público</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">14 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="ordem-publica">
+        <h2 class="section-title">Crimes Contra a Paz e Ordem Pública</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. 200-A</span> - Uso ilegítimo de fardamentos ou adereços civis da Polícia</td><td class="num-col">R$ 8.150,00</td><td class="num-col badge-prison">38 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 200-B</span> - Uso indevido de vestimentas das Forças Militares</td><td class="num-col">R$ 9.900,00</td><td class="num-col badge-prison">48 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 200-C</span> - Uso de máscaras ou capuzes para ocultação de identidade</td><td class="num-col">R$ 3.900,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 288-A</span> - Comercialização ou transporte de mercadorias proibidas</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 288</span> - Reunião de indivíduos para fins delituosos / Associação Criminosa</td><td class="num-col">R$ 9.650,00</td><td class="num-col badge-prison">48 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 289</span> - Detenção ou circulação de cédulas falsas / Valores ilícitos</td><td class="num-col">R$ 6.800,00</td><td class="num-col badge-prison">20 meses</td></tr>
+                    <tr><td><span class="art-name">Lei 9.613</span> - Ocultação de capitais ou bens / Lavagem de Capitais</td><td class="num-col">R$ 18.650,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 299</span> - Declaração falsa em documentos / Falsidade Ideológica</td><td class="num-col">R$ 5.300,00</td><td class="num-col badge-prison">14 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 330</span> - Recusa ao cumprimento de determinações / Desobediência</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 329</span> - Oposição violenta ao ato legal / Resistência à prisão</td><td class="num-col">R$ 3.700,00</td><td class="num-col badge-prison">14 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 42 LCP</span> - Emissão de ruídos excessivos ou algazarra / Perturbação</td><td class="num-col">R$ 2.300,00</td><td class="num-col">-</td></tr>
+                    <tr><td><span class="art-name">Art. 331</span> - Ofensa direcionada a servidor em serviço / Desacato</td><td class="num-col">R$ 5.850,00</td><td class="num-col badge-prison">10 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 333</span> - Oferecimento de vantagens ilícitas a servidores / Corrupção</td><td class="num-col">R$ 17.600,00</td><td class="num-col badge-prison">42 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 337</span> - Prática financeira para burlar vistorias / Suborno</td><td class="num-col">R$ 12.600,00</td><td class="num-col badge-prison">25 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 339</span> - Acionamento indevido do aparato policial / Denunciação Caluniosa</td><td class="num-col">R$ 5.350,00</td><td class="num-col badge-prison">14 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 342</span> - Prestar depoimentos ou relatos falsos à Justiça</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">18 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 311</span> - Facilitar ou incentivar aglomerações com coberturas faciais</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">10 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 355</span> - Uso imoderado de competências estatais / Abuso de Autoridade</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 357</span> - Entravar andamentos criminais ou atos / Obstrução de Justiça</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">30 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="armas-drogas">
+        <h2 class="section-title">Controle Restrito (Armas e Substâncias)</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. 12</span> - Posse sem registro de equipamento balístico permitido</td><td class="num-col">R$ 22.600,00</td><td class="num-col badge-prison">42 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 14</span> - Circulação e porte de armamentos regulamentares sem licença</td><td class="num-col">R$ 32.650,00</td><td class="num-col badge-prison">65 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 15</span> - Efetuar deflagração de projéteis em perímetro urbano</td><td class="num-col">R$ 22.600,00</td><td class="num-col badge-prison">35 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 16</span> - Trânsito ou retenção de armas de calibre restrito ou tático</td><td class="num-col">R$ 42.650,00</td><td class="num-col badge-prison">88 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 18</span> - Comercialização ou remessa de insumos e munições</td><td class="num-col">R$ 20.650,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 19</span> - Fornecimento massivo de dispositivos de combate / Armamento</td><td class="num-col">R$ 50.150,00</td><td class="num-col badge-prison">115 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 33</span> - Distribuição ou refino de entorpecentes / Tráfico</td><td class="num-col">R$ 17.600,00</td><td class="num-col badge-prison">38 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 35</span> - Agrupamento voltado à distribuição de substâncias</td><td class="num-col">R$ 17.600,00</td><td class="num-col badge-prison">24 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 17-L</span> - Mercancia clandestina de equipamentos de fogo e munições</td><td class="num-col">R$ 48.650,00</td><td class="num-col badge-prison">95 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="militares">
+        <h2 class="section-title">Regimento Interno Corporativo (CPM)</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. 157 CPM</span> - Ato hostil ou agressão física contra patentes superiores</td><td class="num-col">R$ 9.100,00</td><td class="num-col badge-prison">28 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 158 CPM</span> - Coação verbal ou intimidação direcionada a superiores</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">18 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 160 CPM</span> - Conduta inadequada que caracterize desrespeito à chefia</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 163 CPM</span> - Rompimento e abandono injustificado das forças / Deserção</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 166 CPM</span> - Aliciação ou indução de oficiais para desligamentos</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">18 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 170 CPM</span> - Desocupação voluntária de posições diretivas ou postos</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 175 CPM</span> - Conspiração e insubordinação conjunta / Motim</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">48 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 176 CPM</span> - Levantes armados internos na guarnição / Revolta</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">52 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 182 CPM</span> - Palavras ou condutas ofensivas ao decoro do superior</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">18 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 187 CPM</span> - Afastamento voluntário do local de escala / Abandono de Posto</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">18 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 188 CPM</span> - Negligenciar monitoramento tático / Falta de vigilância</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 189 CPM</span> - Complacência operacional frente a infrações / Tolerância</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 195 CPM</span> - Recusar ordens diretas emanadas da chefia / Insubordinação</td><td class="num-col">R$ 6.100,00</td><td class="num-col badge-prison">18 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 196 CPM</span> - Negativa expressa de cumprimento de protocolos operacionais</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 198 CPM</span> - Resistência direta a postos de monitoramento fixo</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 204 CPM</span> - Repouso ou desatenção em escala ativa de serviço</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">8 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 209 CPM</span> - Lesões corporais desferidas contra colegas de corporação</td><td class="num-col">R$ 4.600,00</td><td class="num-col badge-prison">12 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 210 CPM</span> - Tirar a vida de integrante das forças policiais</td><td class="num-col">R$ 9.150,00</td><td class="num-col badge-prison">58 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 303 CPM</span> - Apropriação indébita de bens públicos / Peculato</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 305 CPM</span> - Exigência de vantagens em razão da farda / Concussão</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 308 CPM</span> - Aceitar promessas ou benefícios escusos / Corrupção Passiva</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 309 CPM</span> - Oferecer vantagens financeiras a praças / Corrupção Ativa</td><td class="num-col">R$ 15.150,00</td><td class="num-col badge-prison">32 meses</td></tr>
+                    <tr><td><span class="art-name">Art. 299 CPM</span> - Proferir injúrias à instituição corporativa de defesa</td><td class="num-col">R$ 7.600,00</td><td class="num-col badge-prison">22 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="faccao">
+        <h2 class="section-title">Medidas Judiciais Restritas - Facção</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. Esp. Inq.</span> - Inquérito e Custódia de Organizações - Grau I</td><td class="num-col">R$ 310.000,00</td><td class="num-col badge-prison">210 meses</td></tr>
+                    <tr><td><span class="art-name">Art. Esp. Inq.</span> - Inquérito e Custódia de Organizações - Grau II</td><td class="num-col">R$ 610.000,00</td><td class="num-col badge-prison">410 meses</td></tr>
+                    <tr><td><span class="art-name">Art. Esp. Inq.</span> - Inquérito e Custódia de Organizações - Grau III</td><td class="num-col">R$ 910.000,00</td><td class="num-col badge-prison">610 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section-group" data-category="pcc">
+        <h2 class="section-title">Medidas Judiciais Restritas - Alianças</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr><th>Artigo / Descrição</th><th class="num-col">Multa</th><th class="num-col">Prisão</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="art-name">Art. Esp. Inq.</span> - Detenção Estrutural de Alianças - Nível I</td><td class="num-col">R$ 515.000,00</td><td class="num-col badge-prison">310 meses</td></tr>
+                    <tr><td><span class="art-name">Art. Esp. Inq.</span> - Detenção Estrutural de Alianças - Nível II</td><td class="num-col">R$ 1.050.000,00</td><td class="num-col badge-prison">610 meses</td></tr>
+                    <tr><td><span class="art-name">Art. Esp. Inq.</span> - Detenção Estrutural de Alianças - Nível III</td><td class="num-col">R$ 1.550.000,00</td><td class="num-col badge-prison">910 meses</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const allRows = document.querySelectorAll('tbody tr');
+
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase().trim();
+
+        allRows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+            if (rowText.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    function filterCategory(category) {
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        const sections = document.querySelectorAll('.section-group');
+        sections.forEach(section => {
+            if (category === 'all' || section.getAttribute('data-category') === category) {
+                section.style.display = '';
+            } else {
+                section.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
